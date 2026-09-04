@@ -43,4 +43,8 @@ ctrlboard-h7_imu/bsp_can.o: ..\User\Bsp\bsp_can.c ..\User\Bsp\bsp_can.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h \
   ..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h \
   ..\User\Bsp\bsp_dwt.h ..\Core\Inc\fdcan.h ..\Core\Inc\main.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h \
+  ..\User\Devices\DJI_Motor\DJI_Motor.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
+  ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h \
+  ..\User\Bsp\bsp_can.h ..\User\Algorithm\PID\pid.h

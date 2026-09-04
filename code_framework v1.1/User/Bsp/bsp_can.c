@@ -15,9 +15,10 @@
 #include "bsp_can.h"
 #include "fdcan.h"
 #include "string.h"
+#include "DJI_Motor.h"
 
 /* Defines ----------------------------------------------------------------- */
-
+extern DJI_Motor_Info_Typedef SHOOT_Motor[4];
 /* Global variable --------------------------------------------------------- */
 FDCAN_RxHeaderTypeDef RxHeader1;
 uint8_t g_Can1RxData[64];
@@ -224,7 +225,18 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 //			case Chassis_3508_Motor2_RxID  :DJI_Motor_Info_Update(&Chassis_Ctrl.Wheel_Motor[1],g_Can1RxData,RxHeader1.DataLength);break;	
 //			case Chassis_3508_Motor3_RxID  :DJI_Motor_Info_Update(&Chassis_Ctrl.Wheel_Motor[2],g_Can1RxData,RxHeader1.DataLength);break;
 //			case Chassis_3508_Motor4_RxID  :DJI_Motor_Info_Update(&Chassis_Ctrl.Wheel_Motor[3],g_Can1RxData,RxHeader1.DataLength);break;
-			
+			case Chassis_3508_Motor1_RxID:      /* =0x201,电调自动回 */
+      DJI_Motor_Info_Update(&SHOOT_Motor[0], g_Can1RxData, RxHeader1.DataLength);
+      break;
+      case Chassis_3508_Motor2_RxID:      /* =0x202,电调自动回 */
+      DJI_Motor_Info_Update(&SHOOT_Motor[1], g_Can1RxData, RxHeader1.DataLength);
+      break;
+      case Chassis_3508_Motor3_RxID:      /* =0x203,电调自动回 */
+      DJI_Motor_Info_Update(&SHOOT_Motor[2], g_Can1RxData, RxHeader1.DataLength);
+      break;
+      case Chassis_3508_Motor4_RxID:      /* =0x204,电调自动回 */
+      DJI_Motor_Info_Update(&SHOOT_Motor[3], g_Can1RxData, RxHeader1.DataLength);
+      break;
 			default: break;
 		}			
 	}
