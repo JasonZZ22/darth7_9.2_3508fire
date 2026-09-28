@@ -47,4 +47,5 @@ ctrlboard-h7_imu/bsp_can.o: ..\User\Bsp\bsp_can.c ..\User\Bsp\bsp_can.h \
   ..\User\Devices\DJI_Motor\DJI_Motor.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h \
-  ..\User\Bsp\bsp_can.h ..\User\Algorithm\PID\pid.h
+  ..\User\Bsp\bsp_can.h ..\User\Algorithm\PID\pid.h \
+  ..\User\APP\shoot_task.h ..\User\APP\load_task.h

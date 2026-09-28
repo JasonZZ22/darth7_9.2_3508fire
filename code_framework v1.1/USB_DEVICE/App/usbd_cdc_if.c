@@ -264,7 +264,9 @@ static int8_t CDC_Control_HS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
 static int8_t CDC_Receive_HS(uint8_t* Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 11 */
-  USB_ReceiveCallback(*Len);
+  /* �? 必须�? Buf �?起传下去。以前只传了 *Len, 回调里去读自己另�?块缓�?,
+     而数据其实在这块 Buf �? —�?? 导致�?机第�?个包必丢 */
+  USB_ReceiveCallback(Buf, (uint16_t)*Len);
   return (USBD_OK);
   /* USER CODE END 11 */
 }

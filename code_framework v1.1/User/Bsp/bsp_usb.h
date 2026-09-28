@@ -1,9 +1,9 @@
 /**
  ******************************************************************************
  * @file    bsp_usb.h
- * @version V1.0.0
- * @date    2026.03.04
- * @brief   USB通信功能函数声明
+ * @version V2.0.0
+ * @date    2026.10.10
+ * @brief   USB 通信功能函数声明
  * @encoding UTF-8
  ******************************************************************************
  * @attention
@@ -19,7 +19,6 @@
 #include "cmsis_os.h"
 
 /* Defines ------------------------------------------------------------------ */
-#define USB_BUFF_SIZE   (APP_RX_DATA_SIZE/2)	/* USB缓冲区大小 */
 
 /* Enums -------------------------------------------------------------------- */
 
@@ -29,7 +28,12 @@
 
 /* Functions ---------------------------------------------------------------- */
 void USB_Transmit_Data(uint8_t* Data, uint16_t Len);
-void USB_ReceiveCallback(uint16_t Len);
+/**
+ * @brief  USB 接收回调(由 usbd_cdc_if.c 的 CDC_Receive_HS 调用)
+ * @param  Buf: 数据所在缓冲, Len: 长度
+ * @note   Buf 是 CDC 端点实际写入的那块缓冲, 必须用它, 不要再自建缓冲
+ */
+void USB_ReceiveCallback(uint8_t *Buf, uint16_t Len);
 
 /* -------------------------------------------------------------------------- */
 #endif /* __BSP_USB_H */

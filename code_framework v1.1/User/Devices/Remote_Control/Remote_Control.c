@@ -15,6 +15,7 @@
 #include "Remote_Control.h"
 #include "stm32h7xx.h"
 #include "string.h"
+#include "main.h"
 
 /* Defines ----------------------------------------------------------------- */
 
@@ -24,6 +25,8 @@ Remote_Info_Typedef remote_ctrl={
 	.rc_lost = true,
 };
 KeyBoard_Info_Typedef KeyBoard_Info;
+static volatile uint32_t remote_last_rx_ms;
+static volatile uint8_t remote_rx_seen;
 
 __attribute__((section (".AXI_SRAM"))) uint8_t SBUS_MultiRx_Buf[2][SBUS_RX_BUF_LEN];
 
@@ -68,6 +71,14 @@ void SBUS_TO_RC(volatile const uint8_t *sbus_buf, Remote_Info_Typedef  *remote_c
     
 	remote_ctrl->online_cnt = 0xFAU;
 	remote_ctrl->rc_lost = false;
+	remote_last_rx_ms = HAL_GetTick();
+	remote_rx_seen = 1u;
+}
+
+uint8_t Remote_Has_Fresh_Frame(uint32_t now_ms, uint32_t timeout_ms)
+{
+    return remote_rx_seen &&
+           ((uint32_t)(now_ms - remote_last_rx_ms) <= timeout_ms);
 }
 
 /**

@@ -69,7 +69,21 @@ void HAL_PCD_MspInit(PCD_HandleTypeDef* pcdHandle)
   if(pcdHandle->Instance==USB_OTG_HS)
   {
   /* USER CODE BEGIN USB_OTG_HS_MspInit 0 */
+  {
+    /* �? PA11/PA12 �? AF10 复用是必须的: H723 �? USB1_OTG_HS 用的是内�?
+       全�?? PHY, �? PHY 的信号要�? GPIO 复用才到得了引脚�?.ioc 里这两个�?
+       已经标成 USB_OTG_HS_DM/DP, 但生成的 MspInit 里没有对�? GPIO 初始�?,
+       少了这几�?, 插上电脑设备管理器里�?么都不会出现 */
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    GPIO_InitStruct.Pin       = GPIO_PIN_11 | GPIO_PIN_12;
+    GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull      = GPIO_NOPULL;   /* DP 的上拉由 PHY 内部提供 */
+    GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF10_OTG1_FS;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  }
   /* USER CODE END USB_OTG_HS_MspInit 0 */
 
   /** Initializes the peripherals clock

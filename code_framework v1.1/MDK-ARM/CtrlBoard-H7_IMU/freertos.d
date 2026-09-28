@@ -71,4 +71,5 @@ ctrlboard-h7_imu/freertos.o: ..\Core\Src\freertos.c \
   ..\User\APP\chassis_task.h \
   ..\User\Devices\Stepper_Motor\Stepper_Motor.h ..\User\APP\ps2_task.h \
   ..\User\Devices\PS2_Device\PS2_Device.h ..\Core\Inc\usart.h \
-  ..\Core\Inc\main.h ..\Core\Inc\gpio.h ..\User\APP\shoot_task.h
+  ..\Core\Inc\main.h ..\Core\Inc\gpio.h ..\User\APP\shoot_task.h \
+  ..\User\APP\aim_task.h ..\User\APP\load_task.h

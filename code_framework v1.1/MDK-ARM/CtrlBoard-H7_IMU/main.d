@@ -75,5 +75,6 @@ ctrlboard-h7_imu/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\float.h \
   ..\User\Algorithm\mahony\mahony_filter.h \
   ..\User\Devices\BMI088\BMI088Middleware.h ..\User\Bsp\bsp_can.h \
-  ..\User\Bsp\bsp_uart.h ..\User\Config\user_sys_config.h \
-  ..\User\Config\user_sys_config.h
+  ..\User\APP\shoot_task.h ..\User\Bsp\bsp_uart.h \
+  ..\User\Config\user_sys_config.h ..\User\Config\user_sys_config.h \
+  ..\User\Devices\PS2_Device\PS2_Device.h

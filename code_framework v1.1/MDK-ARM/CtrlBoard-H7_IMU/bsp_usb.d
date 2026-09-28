@@ -72,6 +72,4 @@ ctrlboard-h7_imu/bsp_usb.o: ..\User\Bsp\bsp_usb.c ..\User\Bsp\bsp_usb.h \
   ..\Middlewares\ST\STM32_USB_Device_Library\Core\Inc\usbd_ioreq.h \
   ..\Middlewares\ST\STM32_USB_Device_Library\Core\Inc\usbd_ctlreq.h \
   ..\USB_DEVICE\App\usb_device.h \
-  ..\Middlewares\ST\STM32_USB_Device_Library\Core\Inc\usbd_def.h \
-  ..\User\Devices\PC_Comm\PC_Comm.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h
+  ..\Middlewares\ST\STM32_USB_Device_Library\Core\Inc\usbd_def.h

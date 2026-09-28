@@ -33,7 +33,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 
-#ifndef __VFP_FP__
+#if !defined(__VFP_FP__) && !defined(__ARM_FP)
 	#error This port can only be used when the project options are configured to enable hardware floating point support.
 #endif
 

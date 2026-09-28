@@ -66,4 +66,5 @@ ctrlboard-h7_imu/bsp_uart.o: ..\User\Bsp\bsp_uart.c \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdlib.h \
   ..\User\Devices\Unitree_Motor\Unitree_Motor.h \
   ..\User\Algorithm\PID\pid.h ..\User\Lib\user_lib.h \
-  ..\User\Devices\Stepper_Motor\Stepper_Motor.h
+  ..\User\Devices\Stepper_Motor\Stepper_Motor.h \
+  ..\User\Devices\PC_Comm\PC_Comm.h

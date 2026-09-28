@@ -1919,6 +1919,16 @@
               <FileType>1</FileType>
               <FilePath>..\User\APP\shoot_task.c</FilePath>
             </File>
+            <File>
+              <FileName>aim_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\APP\aim_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>load_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\APP\load_task.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

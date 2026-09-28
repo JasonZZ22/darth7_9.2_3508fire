@@ -5,9 +5,17 @@
   * @brief          : Main program body
   ******************************************************************************
   * @attention
-  *
-  * Copyright (c) 2024 STMicroelectronics.
-  * All rights reserved.
+  *                         RM . 电控之歌
+	*
+	*                  一年备赛两茫茫，写程序，到天亮。
+	*                      万行代码，Bug何处藏。
+	*                  机械每天新想法，天天改，日日忙。
+	*
+	*                  视觉调试又怎样，朝令改，夕断肠。
+	*                      相顾无言，惟有泪千行。
+	*                  每晚灯火阑珊处，夜难寐，继续肝。
+	* Copyright (c) 2024 STMicroelectronics.
+	* All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
   * in the root directory of this software component.
@@ -35,8 +43,10 @@
 #include "bsp_dwt.h"
 #include "BMI088Middleware.h"
 #include "bsp_can.h"
+#include "shoot_task.h"
 #include "bsp_uart.h"
 #include "user_sys_config.h"
+#include "PS2_Device.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -113,7 +123,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
 //	__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 1500);
-  MX_USB_DEVICE_Init();
+  /* USB 鍒濆鍖栦笉鍦ㄨ繖閲屽仛: StartDefaultTask (freertos.c) 閲屽凡鏈変竴澶?
+     CubeMX 鐢熸垚鐨? MX_USB_DEVICE_Init()銆備袱澶勯兘璋冧細璁╄澶囬噸鏂版灇涓句竴娆?
+     (涓婁綅鏈轰晶琛ㄧ幇涓?"涓?闂竴鏂?"), 鎵?浠ヤ繚鐣? CubeMX 閭ｅ, 鍒犳帀杩欓噷 */
   DWT_Init(480);
   /*锟斤拷锟节筹拷始锟斤拷 */
   BSP_USART_Init();
@@ -128,6 +140,7 @@ int main(void)
   Power_OUT1_ON;//imu锟斤拷始锟斤拷锟斤拷桑锟斤拷煽氐锟皆达拷蚩锟絣ed锟斤拷锟斤拷
   Power_OUT2_ON;
   
+  SHOOT_Fire_Init(); /* Configure all four M3508 slots before CAN RX starts. */
   FDCAN1_Config();//can锟斤拷锟斤拷锟斤拷锟斤拷始锟斤拷
   FDCAN2_Config();
   FDCAN3_Config();

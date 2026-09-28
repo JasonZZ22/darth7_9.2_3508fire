@@ -35,6 +35,7 @@ static float DJI_Motor_Encoder_To_Anglesum(DJI_Motor_Data_Typedef *Data,float To
  */
 void DJI_Motor_ctrl(DJI_Motor_Info_Typedef *DJI_Motor,hcan_t* hcan, uint16_t delay_time)
 {
+	if (DJI_Motor == NULL) return;   /* 防御:传入数组需至少含4个电机槽位(0x201~0x204) */
 	uint8_t data[8];
 
 	data[0] = (uint8_t)((DJI_Motor[0].Data.SET_Current >> 8) & 0xFF);

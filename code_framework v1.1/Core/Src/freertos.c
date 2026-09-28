@@ -29,6 +29,8 @@
 #include "chassis_task.h"
 #include "ps2_task.h"
 #include "shoot_task.h"
+#include "aim_task.h"
+#include "load_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -53,6 +55,8 @@
 osThreadId defaultTaskHandle;
 osThreadId INS_TASKHandle;
 osThreadId SHOOT_TASKHandle;
+osThreadId AIM_TASKHandle;
+osThreadId LOAD_TASKHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -62,6 +66,8 @@ osThreadId SHOOT_TASKHandle;
 void StartDefaultTask(void const * argument);
 void INS_Task(void const * argument);
 void SHOOT_Task(void const * argument);
+void AIM_Task(void const * argument);
+void LOAD_Task(void const * argument);
 
 extern void MX_USB_DEVICE_Init(void);
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -104,6 +110,12 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of SHOOT_TASK */
   osThreadDef(SHOOT_TASK, SHOOT_Task, osPriorityAboveNormal, 0, 512);
   SHOOT_TASKHandle = osThreadCreate(osThread(SHOOT_TASK), NULL);
+
+  /* Yaw M3508 runs in SHOOT_task; legacy CAN2 GM6020 task is not started. */
+
+  /* definition and creation of LOAD_TASK */
+  osThreadDef(LOAD_TASK, LOAD_Task, osPriorityAboveNormal, 0, 512);
+  LOAD_TASKHandle = osThreadCreate(osThread(LOAD_TASK), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -166,6 +178,42 @@ void SHOOT_Task(void const * argument)
    SHOOT_task();
   }
   /* USER CODE END SHOOT_Task */
+}
+
+/* USER CODE BEGIN Header_AIM_Task */
+/**
+* @brief Function implementing the AIM_TASK thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_AIM_Task */
+void AIM_Task(void const * argument)
+{
+  /* USER CODE BEGIN AIM_Task */
+  /* Infinite loop */
+  for(;;)
+  {
+    AIM_task();
+  }
+  /* USER CODE END AIM_Task */
+}
+
+/* USER CODE BEGIN Header_LOAD_Task */
+/**
+* @brief Function implementing the LOAD_TASK thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_LOAD_Task */
+void LOAD_Task(void const * argument)
+{
+  /* USER CODE BEGIN LOAD_Task */
+  /* Infinite loop */
+  for(;;)
+  {
+    LOAD_task();
+  }
+  /* USER CODE END LOAD_Task */
 }
 
 /* Private application code --------------------------------------------------*/

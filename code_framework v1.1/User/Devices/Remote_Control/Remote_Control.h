@@ -170,6 +170,7 @@ typedef  struct
 
 /* Externs ------------------------------------------------------------------ */
 extern Remote_Info_Typedef remote_ctrl;
+uint8_t Remote_Has_Fresh_Frame(uint32_t now_ms, uint32_t timeout_ms);
 extern uint8_t SBUS_MultiRx_Buf[2][SBUS_RX_BUF_LEN];
 
 /* Functions ---------------------------------------------------------------- */
