@@ -133,6 +133,7 @@ typedef struct{
 /* Externs ------------------------------------------------------------------ */
 
 /* Functions ---------------------------------------------------------------- */
+uint8_t DM_Motor_Refresh(hcan_t *hcan, uint16_t motor_id);
 uint16_t DM_Enable_Motor(hcan_t* hcan, uint16_t motor_id, uint16_t mode_id, uint8_t delay_time);
 uint16_t DM_Disable_Motor(hcan_t* hcan, uint16_t motor_id, uint16_t mode_id, uint8_t delay_time);
 void DM_Save_Motor_Zero(hcan_t* hcan, uint16_t motor_id, uint16_t mode_id, uint8_t delay_time);

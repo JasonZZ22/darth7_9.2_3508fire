@@ -196,8 +196,7 @@ uint8_t canx_send_data(FDCAN_HandleTypeDef *hcan, uint16_t id, uint8_t *data, ui
 	TxHeader.TxEventFifoControl =  FDCAN_NO_TX_EVENTS;
 	TxHeader.MessageMarker = 0; // 消息标记
 
-	 HAL_FDCAN_AddMessageToTxFifoQ(hcan, &TxHeader, data);
-	 return 0;
+	return (uint8_t)HAL_FDCAN_AddMessageToTxFifoQ(hcan, &TxHeader, data);
 }
 
 /* Private functions ------------------------------------------------------- */
@@ -235,6 +234,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
       break;
       case Chassis_3508_Motor3_RxID:      /* =0x203,电调自动回 */
       DJI_Motor_Info_Update(&SHOOT_Motor[2], g_Can1RxData, RxHeader1.DataLength);
+      if (RxHeader1.DataLength == FDCAN_DLC_BYTES_8) SHOOT_Screw_RxNotify();
       break;
       case Chassis_3508_Motor4_RxID:      /* =0x204,电调自动回 */
       DJI_Motor_Info_Update(&SHOOT_Motor[3], g_Can1RxData, RxHeader1.DataLength);
@@ -273,12 +273,20 @@ void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
   {
     if(hfdcan->Instance == FDCAN2)
     {
-		/* 从RX_FIFO1检索Rx消息 */
-		memset(g_Can2RxData, 0, sizeof(g_Can2RxData));
-		HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1, &RxHeader2, g_Can2RxData);
+        /* 两台电机可能在同一次中断前都已回复，只处理本次积压的帧。 */
+        uint32_t pending = HAL_FDCAN_GetRxFifoFillLevel(hfdcan, FDCAN_RX_FIFO1);
+        while (pending > 0u)
+        {
+            pending--;
+            if (HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO1,
+                                      &RxHeader2, g_Can2RxData) != HAL_OK)
+                break;
 
-		/* CAN2 only carries the two loading motors. */
-		LOAD_RxUpdate(RxHeader2.Identifier, g_Can2RxData, RxHeader2.DataLength);
+            if (RxHeader2.IdType == FDCAN_STANDARD_ID &&
+                RxHeader2.RxFrameType == FDCAN_DATA_FRAME &&
+                RxHeader2.FDFormat == FDCAN_CLASSIC_CAN)
+                LOAD_RxUpdate(RxHeader2.Identifier, g_Can2RxData, RxHeader2.DataLength);
+        }
     }
   }
 }

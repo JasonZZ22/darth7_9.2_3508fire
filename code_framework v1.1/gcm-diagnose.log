@@ -1,0 +1,262 @@
+﻿Diagnose log at 2027-01-01T13:38:32Z
+
+AppPath: C:\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Git\mingw64\bin\
+Version: 2.9.1+6760f0ef069c994aa2bb1d703fb374986ee82a3e
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26300)
+Reading environment variables... OK
+ Variables:
+CLAUDE_CODE_CHILD_SESSION=1
+CLAUDE_CODE_MESSAGING_TOKEN=bdc0f77356b7bf67c593bac3309571e8
+VSCODE_PID=46684
+OS=Windows_NT
+TMP=C:\Users\34359\AppData\Local\Temp
+CLAUDE_EFFORT=high
+PSModulePath=C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\PowerShell\Modules\
+WINDIR=C:\Windows
+EIDE_MSYS=C:\Users\34359\.eide\bin\builder\msys\bin
+SHLVL=1
+EFC_12652_1262719628=1
+BUN_ENABLE_CRASH_REPORTING=0
+VSCODE_CRASH_REPORTER_PROCESS_TYPE=extensionHost
+DOTNET_ROLL_FORWARD=Major
+CLAUDE_CODE_ENTRYPOINT=claude-vscode
+CLAUDE_CODE_MESSAGING_SOCKET=\\.\pipe\LOCAL\cc-msg-4cace307c62dcb6361ae7d575bd44fb5
+FPS_BROWSER_USER_PROFILE_STRING=Default
+CLAUDE_CODE_CHILD_NOTES_DIR=C:\Users\34359\AppData\Local\Temp\claude\28a7f9a9a31a9949\8c6d311e-d814-4cc7-94f1-b7b8eb39049b\started
+ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash-vision-exp
+USERDOMAIN=JASON
+ProgramData=C:\ProgramData
+OLLAMA_MODELS=D:\AI\Models
+STM32CubeMX_PATH=C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeMX
+PROCESSOR_REVISION=b701
+MVCAM_GIGE_DEBUG_HEARTBEAT=60000
+VSCODE_IPC_HOOK=\\.\pipe\586b6d25-1.151.1-main-sock
+EIDE_TOOL_GCC_ARM=c:\Keil_v5\ARM\ARMCC\bin
+NUMBER_OF_PROCESSORS=20
+HTTPS_PROXY=
+LC_CTYPE=C.UTF-8
+ProgramFiles(x86)=C:\Program Files (x86)
+EIDE_PY3_CMD=C:\Users\34359\.eide\bin\python36\python3.exe
+EIDE_TOOL_ST_CUBE_PROGRAMER=C:\Users\34359\.eide\tools\st_cube_programer\bin
+ProgramW6432=C:\Program Files
+PROCESSOR_LEVEL=6
+CLAUDE_CODE_SESSION_ID=8c6d311e-d814-4cc7-94f1-b7b8eb39049b
+SESSIONNAME=Console
+CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_CHROME=1
+COMSPEC=C:\Windows\system32\cmd.exe
+VSCODE_L10N_BUNDLE_LOCATION=file:///c%3A/Users/34359/.vscode/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.127.2026070502/translations/extensions/vscode.json-language-features.i18n.json
+ANTHROPIC_MODEL=deepseek-v4-flash-vision-exp
+NoDefaultCurrentDirectoryInExePath=1
+USERPROFILE=C:\Users\34359
+USERDOMAIN_ROAMINGPROFILE=JASON
+VSCODE_HANDLES_UNCAUGHT_ERRORS=true
+CLAUDE_PID=29440
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+VSCODE_NLS_CONFIG={"userLocale":"zh-cn","osLocale":"zh-cn","resolvedLanguage":"zh-cn","defaultMessagesFile":"C:\\Users\\34359\\AppData\\Local\\Programs\\Microsoft VS Code\\5333c1dd67\\resources\\app\\out\\nls.messages.json","languagePack":{"translationsConfigFile":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\tcf.json","messagesFile":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\5e0127c75f04c4d4140113c815efb7acf4fb2bd40a44917e4d1bfc8d6b987939\\nls.messages.json","corruptMarkerFile":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\corrupted.info"},"locale":"zh-cn","availableLanguages":{"*":"zh-cn"},"_languagePackId":"1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn","_languagePackSupport":true,"_translationsConfigFile":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\tcf.json","_cacheRoot":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn","_resolvedLanguagePackCoreLocation":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\5e0127c75f04c4d4140113c815efb7acf4fb2bd40a44917e4d1bfc8d6b987939","_corruptedFile":"C:\\Users\\34359\\AppData\\Roaming\\Code\\clp\\1f2ac40d74d0c6c5f470a71c37acd3b6.zh-cn\\corrupted.info","regionalLocale":"zh-cn"}
+CMSIS_PACK_ROOT=C:/Users/34359/AppData/Local/stm32cube/packs
+EIDE_TOOL_OPENOCD=.
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_46684_PYGHFVZBVUUINAFW
+MVCAM_TOOLKIT=C:\Program Files (x86)\MvToolkit
+EFC_12652_2283032206=1
+CLAUDE_CODE_EMIT_STARTUP_TIMING=1
+CLAUDE_CODE_SESSION_ATTENDED=1
+COMPUTERNAME=JASON
+EIDE_BINARIES_VER=12.1.1
+EIDE_TOOL_STLINK_GDB_SERVER=C:\Users\34359\.eide\tools\stlink_gdb_server\bin
+LOGONSERVER=\\JASON
+HOMEDRIVE=C:
+EXEPATH=C:\Git\bin
+CLAUDE_AGENT_SDK_VERSION=0.3.358
+HOMEPATH=\Users\34359
+CLAUDE_CODE_QUESTION_PREVIEW_FORMAT=markdown
+SYSTEMROOT=C:\Windows
+PUBLIC=C:\Users\Public
+AI_AGENT=claude-code_2-1-358_agent
+EFC_12652_3789132940=1
+COMMONPROGRAMFILES=C:\Program Files\Common Files
+DOTNET_CLI_TELEMETRY_OPTOUT=1
+EIDE_TOOL_JLINK=C:\Users\34359\.eide\tools\jlink
+MVCAM_COMMON_RUNENV=C:\Program Files (x86)\MVS\Development
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_DIFF=1
+APPDATA=C:\Users\34359\AppData\Roaming
+GENICAM_GENTL64_PATH=C:\Program Files (x86)\Common Files\MVS\Runtime\Win64_x64
+CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1
+CLAUDE_CODE_EXECPATH=C:\Users\34359\.vscode\extensions\anthropic.claude-code-2.1.358-win32-x64\resources\native-binary\claude.exe
+GIT_EDITOR=true
+CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+LOCALAPPDATA=C:\Users\34359\AppData\Local
+EFC_12652_1592913036=1
+ANTHROPIC_AUTH_TOKEN=sk-d97e5457013a4eb1bc4ed7df07ec36d6
+HTTP_PROXY=
+ZES_ENABLE_SYSMAN=1
+PLINK_PROTOCOL=ssh
+MVCAM_GENICAM_CLPROTOCOL=C:\Program Files (x86)\Common Files\MVS\Runtime\CLProtocol
+FPS_BROWSER_APP_PROFILE_STRING=Internet Explorer
+VSCODE_NODE_COMPILE_CACHE_ROOT=C:\Users\34359\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\node-compile-cache
+GENICAM_GENTL32_PATH=C:\Program Files (x86)\Common Files\MVS\Runtime\Win32_i86
+OneDrive=C:\Users\34359\OneDrive
+CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS=0
+VSCODE_ESM_ENTRYPOINT=vs/workbench/api/node/extensionHostProcess
+EFC_12652_344590478=1
+USERNAME=34359
+PWD=C:/Users/34359/Desktop/RM资料/DARTH7/new_dart_rack/code_framework v1.1
+ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-flash-vision-exp
+EFC_12652_2946480783=1
+CLAUDE_CODE_ENABLE_TASKS=0
+STM32_PRG_PATH=C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin
+DriverData=C:\Windows\System32\Drivers\DriverData
+SYSTEMDRIVE=C:
+APPLICATION_INSIGHTS_NO_STATSBEAT=true
+COREPACK_ENABLE_AUTO_PIN=0
+TMPDIR=C:\Users\34359\AppData\Local\Temp
+VSCODE_CODE_CACHE_PATH=C:\Users\34359\AppData\Roaming\Code\CachedData\5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+MCP_CONNECTION_NONBLOCKING=true
+CommonProgramW6432=C:\Program Files\Common Files
+VSCODE_NODE_COMPILE_CACHE_KIND=extension-host
+TEMP=C:\Users\34359\AppData\Local\Temp
+GIT_EXEC_PATH=C:/Git/mingw64/libexec/git-core
+ALLUSERSPROFILE=C:\ProgramData
+EFC_12652_4126798990=1
+SHELL=C:\Git\bin\bash.exe
+PYTHONIOENCODING=utf-8
+GIT_TRACE2_PARENT_SID=af01ff6b-cf6f-46a0-a6f9-3e044b67e0a9
+PROCESSOR_ARCHITECTURE=AMD64
+MSYSTEM=MINGW64
+ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-flash-vision-exp
+CUBE_BUNDLE_PATH=C:/Users/34359/AppData/Local/stm32cube/bundles
+CLAUDECODE=1
+PATH=C:/Git/mingw64/libexec/git-core;C:\Users\34359\bin;C:\Git\mingw64\bin;C:\Git\usr\local\bin;C:\Git\usr\bin;C:\Git\usr\bin;C:\Git\mingw64\bin;C:\Git\usr\bin;C:\Users\34359\bin;C:\Users\34359\.vscode\extensions\stmicroelectronics.stm32cube-ide-core-1.6.0-win32-x64\resources\binaries\win32\x86_64;C:\Users\34359\.vscode\extensions\cl.eide-3.27.2\res\tools\win32\unify_builder;C:\Users\34359\.eide\bin\builder\utils;C:\Users\34359\.eide\bin\scripts;C:\Users\34359\.vscode\extensions\cl.eide-3.27.2\res\tools\win32\7z;C:\Users\34359\.vscode\extensions\cl.eide-3.27.2\res\tools\win32\utils;C:\Keil_v5\ARM\ARMCC\bin;C:\Users\34359\.eide\tools\jlink;.;C:\Users\34359\.eide\tools\stlink_gdb_server\bin;C:\Users\34359\.eide\tools\st_cube_programer\bin;C:\Users\34359\.eide\bin\builder\msys\bin;C:\Program Files (x86)\Common Files\MVS\Runtime\Win32_i86;C:\Program Files (x86)\Common Files\MVS\Runtime\Win64_x64;C:\Program Files (x86)\VMware\VMware Workstation\bin;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files\dotnet;C:\Program Files (x86)\pcsuite;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;C:\Program Files (x86)\gamescreencast;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn;C:\Program Files\Microsoft SQL Server\160\Tools\Binn;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn;C:\Program Files\Microsoft SQL Server\160\DTS\Binn;C:\Program Files (x86)\Windows Kits\8.1\Windows Performance Toolkit;C:\Program Files\nodejs;D:\Program Files\runtime\win64;D:\Program Files\bin;C:\Program Files\PuTTY;C:\Git\cmd;C:\Users\34359\.cargo\bin;C:\Users\34359\AppData\Local\Programs\Python\Python312\Scripts;C:\Users\34359\AppData\Local\Programs\Python\Python312;C:\Users\34359\AppData\Local\Microsoft\WindowsApps;C:\Users\34359\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\34359\AppData\Roaming\npm;C:\msys64\ucrt64\bin;C:\Users\34359\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin;C:\Users\34359\AppData\Local\Programs\dfu-util;C:\Users\34359\AppData\Local\Programs\Ollama;C:\Git\usr\bin\vendor_perl;C:\Git\usr\bin\core_perl
+PROGRAMFILES=C:\Program Files
+TERM=xterm-256color
+NIEXTCCOMPILERSUPP=C:\Program Files (x86)\National Instruments\Shared\ExternalCompilerSupport\C\
+_=C:/Git/mingw64/bin/git
+HOME=C:\Users\34359
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\34359\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\34359\AppData\Local\Temp\111f4f4393d0f08b0a514813'... OK
+Reading from temporary file 'C:\Users\34359\AppData\Local\Temp\111f4f4393d0f08b0a514813'... OK
+Deleting temporary file 'C:\Users\34359\AppData\Local\Temp\111f4f4393d0f08b0a514813'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\34359
+UserDataDirectoryPath: C:\Users\34359\.gcm
+GetCurrentDirectory(): c:\Users\34359\Desktop\RM资料\DARTH7\new_dart_rack\code_framework v1.1
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com... OK
+Sending HEAD request to https://example.com... OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:45845/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.55.0.windows.5'
+Locating current repository...Git repository at 'C:/Users/34359/Desktop/RM璧勬枡/DARTH7/new_dart_rack/.git'
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Git/etc/gitconfig	http.sslbackend=schannel
+file:C:/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Git/etc/gitconfig	core.fscache=true
+file:C:/Git/etc/gitconfig	core.symlinks=false
+file:C:/Git/etc/gitconfig	pull.rebase=false
+file:C:/Git/etc/gitconfig	credential.helper=manager
+file:C:/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/34359/.gitconfig	filter.lfs.required=true
+file:C:/Users/34359/.gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Users/34359/.gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Users/34359/.gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Users/34359/.gitconfig	user.name=JasonZZ22
+file:C:/Users/34359/.gitconfig	user.email=3435944653@QQ.COM
+file:C:/Users/34359/.gitconfig	safe.directory=*
+file:C:/Users/34359/.gitconfig	gui.recentrepo=C:/Users/34359/Desktop/RM璧勬枡/鍒跺闀?green-light-tracker
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=false
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.symlinks=false
+file:.git/config	core.ignorecase=true
+file:.git/config	remote.origin.url=https://github.com/JasonZZ22/darth7_9.2_3508fire.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.main.remote=origin
+file:.git/config	branch.main.merge=refs/heads/main
+file:.git/config	branch.main.vscode-merge-base=origin/main
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\34359\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\34359\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+

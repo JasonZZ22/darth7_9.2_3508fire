@@ -5,19 +5,22 @@
 #include "fdcan.h"
 #include "DJI_Motor.h"
 #include "pid.h"
-#include "PC_Comm.h"
 
 #define fire_before 270
 #define fire_after 120
 
-/* 测试转速(RPM):中档时3个电机的目标转速 */
+/* 测试转速(RPM):中档时两个传送带电机的目标转速 */
 #define SHOOT_TEST_SPEED  4500
 
-/* 发射机构使用前三路；第 4 路 3508 是 yaw，单独调速，共用 CAN1 发送帧。 */
-#define SHOOT_MOTOR_NUM       3
+/* ID1/2 由发射状态机控制；ID3/4 由通道直接调速，共用 CAN1 发送帧。 */
+#define SHOOT_MOTOR_NUM       2
+#define SHOOT_SCREW_SLOT      2
+#define SHOOT_SCREW_SPEED_MAX 5000.0f
+#define SHOOT_SCREW_CH_MAX    660.0f
+#define SHOOT_SCREW_DEADZONE  20
+#define SHOOT_SCREW_RX_TIMEOUT 50u
 #define SHOOT_YAW_SLOT        3
 #define SHOOT_YAW_SPEED_MAX   1000.0f  /* YAW转子 RPM，首次调试须核对机构方向和行程 */
-#define SHOOT_YAW_VISION_RPM  1000.0f
 #define SHOOT_YAW_CURRENT_MAX 2000.0f /* C620 指令值，先从较低限幅试车 */
 #define SHOOT_YAW_RX_TIMEOUT  50u
 #define SHOOT_YAW_DEADZONE    20
@@ -140,13 +143,62 @@
 /* 每个电机一个速度环PID实例 */
 static PidTypedef      shoot_speed_pid[SHOOT_MOTOR_NUM];
 /* 各电机目标转速(RPM) */
-static float           shoot_target_speed[SHOOT_MOTOR_NUM] = {0, 0, 0};
+static float           shoot_target_speed[SHOOT_MOTOR_NUM] = {0, 0};
 /* 每电机方向系数:哪个电机机械转向反了,就把对应位改成-1,使同名方向一致 */
-static const int16_t   shoot_motor_dir[SHOOT_MOTOR_NUM]  = {-1, 1, 1};
+static const int16_t   shoot_motor_dir[SHOOT_MOTOR_NUM]  = {-1, 1};
 extern DJI_Motor_Info_Typedef SHOOT_Motor[4];
+static PidTypedef      shoot_screw_speed_pid;
+static volatile uint32_t shoot_screw_rx_tick;
+static volatile uint8_t  shoot_screw_rx_seen;
 static PidTypedef      shoot_yaw_speed_pid;
 static volatile uint32_t shoot_yaw_rx_tick;
 static volatile uint8_t  shoot_yaw_rx_seen;
+
+static void SHOOT_ResetSpeedPid(PidTypedef *pid)
+{
+    pid->error[0] = pid->error[1] = pid->error[2] = 0.0f;
+    pid->Dbuf[0] = pid->Dbuf[1] = pid->Dbuf[2] = 0.0f;
+    pid->Pout = pid->Iout = pid->Dout = pid->out = 0.0f;
+    pid->set = pid->fdb = 0.0f;
+}
+
+void SHOOT_Screw_RxNotify(void)
+{
+    shoot_screw_rx_tick = HAL_GetTick();
+    shoot_screw_rx_seen = 1u;
+}
+
+/* ch[1] 直接控制 ID3；发射流程未退出时断电流并清 PID。 */
+static void SHOOT_Screw_Update(void)
+{
+    float target = 0.0f;
+    float current;
+    int16_t channel = remote_ctrl.rc.ch[1];
+    uint32_t now = HAL_GetTick();
+    uint8_t enabled = Remote_Has_Fresh_Frame(now, SHOOT_REMOTE_TIMEOUT) &&
+                      !FIRE_Is_Busy() &&
+                      shoot_screw_rx_seen &&
+                      SHOOT_Motor[SHOOT_SCREW_SLOT].Data.Initlized &&
+                      ((uint32_t)(now - shoot_screw_rx_tick) <= SHOOT_SCREW_RX_TIMEOUT);
+
+    if (!enabled)
+    {
+        SHOOT_Motor[SHOOT_SCREW_SLOT].Data.SET_Current = 0;
+        SHOOT_ResetSpeedPid(&shoot_screw_speed_pid);
+        return;
+    }
+
+    if (channel > SHOOT_SCREW_DEADZONE || channel < -SHOOT_SCREW_DEADZONE)
+        target = SHOOT_SCREW_SPEED_MAX * ((float)channel / SHOOT_SCREW_CH_MAX);
+    if (target > SHOOT_SCREW_SPEED_MAX) target = SHOOT_SCREW_SPEED_MAX;
+    if (target < -SHOOT_SCREW_SPEED_MAX) target = -SHOOT_SCREW_SPEED_MAX;
+
+    current = PID_Calc(&shoot_screw_speed_pid,
+                       (float)SHOOT_Motor[SHOOT_SCREW_SLOT].Data.Velocity, target);
+    if (current > SHOOT_CURRENT_LIMIT) current = SHOOT_CURRENT_LIMIT;
+    if (current < -SHOOT_CURRENT_LIMIT) current = -SHOOT_CURRENT_LIMIT;
+    SHOOT_Motor[SHOOT_SCREW_SLOT].Data.SET_Current = (int16_t)current;
+}
 
 void SHOOT_Yaw_RxNotify(void)
 {
@@ -160,7 +212,6 @@ static void SHOOT_Yaw_Update(void)
     float current;
     uint32_t now = HAL_GetTick();
     uint8_t enabled = Remote_Has_Fresh_Frame(now, SHOOT_REMOTE_TIMEOUT) &&
-                      (remote_ctrl.rc.s[0] == RC_SW_UP) &&
                       shoot_yaw_rx_seen &&
                       SHOOT_Motor[SHOOT_YAW_SLOT].Data.Initlized &&
                       ((uint32_t)(now - shoot_yaw_rx_tick) <= SHOOT_YAW_RX_TIMEOUT);
@@ -168,23 +219,15 @@ static void SHOOT_Yaw_Update(void)
     if (!enabled)
     {
         SHOOT_Motor[SHOOT_YAW_SLOT].Data.SET_Current = 0;
-        shoot_yaw_speed_pid.error[0] = shoot_yaw_speed_pid.error[1] = shoot_yaw_speed_pid.error[2] = 0.0f;
-        shoot_yaw_speed_pid.Iout = 0.0f;
+        SHOOT_ResetSpeedPid(&shoot_yaw_speed_pid);
         return;
     }
 
     if (remote_ctrl.rc.ch[2] > SHOOT_YAW_DEADZONE ||
         remote_ctrl.rc.ch[2] < -SHOOT_YAW_DEADZONE)
         target = -SHOOT_YAW_SPEED_MAX * ((float)remote_ctrl.rc.ch[2] / 1023.0f);
-    else
-    {
-        switch (RM_Vision_GetFlag(now))
-        {
-        case RM_FLAG_LEFT:  target = -SHOOT_YAW_VISION_RPM; break;
-        case RM_FLAG_RIGHT: target =  SHOOT_YAW_VISION_RPM; break;
-        default: break;
-        }
-    }
+    if (target > SHOOT_YAW_SPEED_MAX) target = SHOOT_YAW_SPEED_MAX;
+    if (target < -SHOOT_YAW_SPEED_MAX) target = -SHOOT_YAW_SPEED_MAX;
 
     current = PID_Calc(&shoot_yaw_speed_pid,
                        (float)SHOOT_Motor[SHOOT_YAW_SLOT].Data.Velocity, target);
@@ -271,6 +314,7 @@ static float           shoot_hold_angle = 0.0f;
           /* max_out=电流限幅(±SHOOT_CURRENT_LIMIT), max_iout=积分上限 */
           PID_init(&shoot_speed_pid[i], PID_POSITION, pp, SHOOT_CURRENT_LIMIT, 5000.0f);
       }
+      PID_init(&shoot_screw_speed_pid, PID_POSITION, pp, SHOOT_CURRENT_LIMIT, 5000.0f);
       /* 驻留位置环:输入角度(度),输出速度指令(RPM)。
          max_out 这里是"速度上限"不是电流 —— 别照抄 SHOOT_CURRENT_LIMIT */
       PID_init(&shoot_hold_pid, PID_POSITION, hp, SHOOT_HOLD_MAX_OUT, SHOOT_HOLD_MAX_IOUT);
@@ -281,7 +325,7 @@ static float           shoot_hold_angle = 0.0f;
   }
 
 	 /**
-   * @brief 断电:目标清零、电流清零、复位PID(保留初始化标志)
+   * @brief 传送带断电:目标清零、电流清零、复位PID(保留初始化标志)
    */
 	void cut_power()
 	{
@@ -296,7 +340,6 @@ static float           shoot_hold_angle = 0.0f;
           shoot_speed_pid[i].Pout      = shoot_speed_pid[i].Iout      = shoot_speed_pid[i].Dout      = 0.0f;
           shoot_speed_pid[i].out       = 0.0f;
       }
-      SHOOT_Motor[3].Data.SET_Current = 0;
 	}
     /**
    * @brief freertos发射任务
@@ -311,7 +354,8 @@ static float           shoot_hold_angle = 0.0f;
 				{
 					FIRE_Reset_Belt_Return();
 					cut_power();
-					SHOOT_Motor[SHOOT_YAW_SLOT].Data.SET_Current = 0;
+					SHOOT_Screw_Update();
+					SHOOT_Yaw_Update();
 					DJI_Motor_ctrl(SHOOT_Motor, &hfdcan1, 0);
 					osDelay(10);
 					continue;
@@ -327,24 +371,15 @@ static float           shoot_hold_angle = 0.0f;
                         /* 中档:归位 -> 自动切拉簧,id1/id2 的目标转速全程由 fire() 接管。
                            这里绝对不能再清 shoot_target_speed:fire() 每 10ms 才被调一次,
                            清一次就把上一周期刚下的归位转速擦掉,电机只会"抖一下"。
-                           "全清(含 id3 丝杆)"的动作 FIRE_Start_Belt_Return 内部已经做了。 */
+                           ID3/4 在拨杆分支之后独立更新。 */
                         fire();
                         break;
                     case RC_SW_UP:
                         FIRE_Reset_Belt_Return();   /* 离开中位,归位状态机复位 */
-                        /* 上档:id3 转丝杆(先全清,保证 id1/id2 传送带一定停) */
+                        /* 上档:停止 id1/id2 传送带，ID3/4 仍由通道控制。 */
                         {
                             uint8_t i;
                             for (i = 0; i < SHOOT_MOTOR_NUM; i++) shoot_target_speed[i] = 0;
-                            switch(remote_ctrl.rc.ch[4])
-                            {
-                                case -660:  /* 下档:丝杆下转 */
-                                    shoot_target_speed[2] = -shoot_motor_dir[2] * 5000;
-                                    break;
-                                case 660:   /* 上档:丝杆上转 */
-                                    shoot_target_speed[2] = shoot_motor_dir[2] * 5000;
-                            }
-
                         }
                         break;
 
@@ -377,6 +412,7 @@ static float           shoot_hold_angle = 0.0f;
 					}
 				}
 
+				SHOOT_Screw_Update();
 				SHOOT_Yaw_Update();
 				DJI_Motor_ctrl(SHOOT_Motor, &hfdcan1, 0);
           osDelay(10);
@@ -534,10 +570,7 @@ static float           shoot_hold_angle = 0.0f;
 	   */
 	  void FIRE_Start_Belt_Return(void)
 	  {
-	      uint8_t i;
 	      FIRE_Belt_Stop();                                    /* 先停下并清PID,保证从干净状态起转 */
-	      for (i = SHOOT_BELT_MOTOR_NUM; i < SHOOT_MOTOR_NUM; i++)
-	          shoot_target_speed[i] = 0.0f;                    /* 其余电机(丝杆)也一并停,归位时别跟着动 */
 
 	      Speed_Savety_Flag = 0;                               /* 复位,让 step1 重新下转速 */
 	      fire_step_timer   = osKernelSysTick();
@@ -552,6 +585,13 @@ static float           shoot_hold_angle = 0.0f;
 	  {
 	      return ((launch_step == LAUNCH_STEP_WAIT) || (launch_step == LAUNCH_STEP_STALL)) ? 1 : 0;
 	  }
+
+      /* 整个发射流程（含回位完成/故障待复位）均禁止手动丝杆控制。
+         拨杆离开中档后，FIRE_Reset_Belt_Return() 复位到 IDLE 才解除互锁。 */
+      uint8_t FIRE_Is_Busy(void)
+      {
+          return (launch_step != LAUNCH_STEP_IDLE) ? 1u : 0u;
+      }
 
 	  /**
 	   * @brief 传送带归位状态机,要和 SHOOT_task 同频调用(每 10ms 一次)
@@ -646,7 +686,7 @@ static float           shoot_hold_angle = 0.0f;
 
 	      /* -------- step 3: 归位完成 -> id1+id2 一起拉簧 -------- */
 	      case LAUNCH_STEP_DONE:
-	          /* 先全清,保证 id3 丝杆一定停 */
+	          /* 清传送带目标；ID3/4 由通道独立控制。 */
 	          for (i = 0; i < SHOOT_MOTOR_NUM; i++)
 	              shoot_target_speed[i] = 0.0f;
 	          /* 这里不再直接给满速:起步的加速斜坡交给 ARRIVED,

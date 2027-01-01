@@ -57,11 +57,17 @@ volatile uint32_t Vision_Rx_Isr_Cnt = 0;
  */
 volatile uint8_t Vision_Uart_Ready = 0;
 
+/* UART10 接收启动诊断：0=HAL_OK，1=HAL_ERROR，2=HAL_BUSY，3=HAL_TIMEOUT。
+ * 0xFFFFFFFF 表示尚未调用；Watch 中配合 huart10.RxState 观察。 */
+volatile uint32_t LOAD_Servo_RxStartStatus = 0xFFFFFFFFu;
+volatile uint32_t LOAD_Servo_RxStartFailures = 0u;
+
 /* Static Fun -------------------------------------------------------------- */
 static void USART_RxDMA_MultiBuffer_Init(UART_HandleTypeDef *huart, uint32_t *DstAddress, uint32_t *SecondMemAddress, uint32_t DataLength);
 static void USER_USART5_RxHandler(UART_HandleTypeDef *huart,uint16_t Size);
 static void USER_USART2_RxHandler(UART_HandleTypeDef *huart,uint16_t Size);
 static void BSP_USART1_Vision_Init(void);
+static void LOAD_Servo_StartReceive(void);
 
 /* Functions --------------------------------------------------------------- */
 /**
@@ -73,13 +79,21 @@ static void BSP_USART1_Vision_Init(void);
 void BSP_USART_Init(void){
 	USART_RxDMA_MultiBuffer_Init(&huart5,  (uint32_t *)SBUS_MultiRx_Buf[0], (uint32_t *)SBUS_MultiRx_Buf[1], SBUS_RX_BUF_LEN);
 	USART_RxDMA_MultiBuffer_Init(&huart2,  (uint32_t *)Unitree_MultiRx_Buf[0], (uint32_t *)Unitree_MultiRx_Buf[1], UNITREE_RX_BUF_LEN);
-	(void)HAL_UART_Receive_IT(&huart10, &load_servo_rx_byte, 1);
+	LOAD_Servo_StartReceive();
 
 	/* 视觉/上位机串口 (USART1: PA9=TX / PA10=RX), 与上面三路互不相干 */
 	BSP_USART1_Vision_Init();
 }
 
 /* Private functions ------------------------------------------------------- */
+/* 所有 UART10 单字节接收启动统一记录结果，避免启动失败被忽略。 */
+static void LOAD_Servo_StartReceive(void)
+{
+	HAL_StatusTypeDef status = HAL_UART_Receive_IT(&huart10, &load_servo_rx_byte, 1u);
+	LOAD_Servo_RxStartStatus = (uint32_t)status;
+	if (status != HAL_OK) LOAD_Servo_RxStartFailures++;
+}
+
 /**
   * @brief  初始化多缓冲DMA传输并使能中断
   * @param  huart: UART句柄指针
@@ -299,7 +313,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	else if (huart == &huart10)
 	{
 		LOAD_Servo_RxByte(load_servo_rx_byte);
-		(void)HAL_UART_Receive_IT(&huart10, &load_servo_rx_byte, 1);
+		LOAD_Servo_StartReceive();
 	}
 }
 
@@ -332,7 +346,7 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 		__HAL_UART_CLEAR_OREFLAG(huart);
 		LOAD_Servo_UartError();
 		if (huart->RxState == HAL_UART_STATE_READY)
-			(void)HAL_UART_Receive_IT(huart, &load_servo_rx_byte, 1);
+			LOAD_Servo_StartReceive();
 	}
 }
 

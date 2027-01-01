@@ -251,24 +251,13 @@ void AIM_task(void)
 		   写在里面等于从来没归零过, 拨杆离开上档后电机会按最后的转速一直转 */
 		aim_target_speed = 0.0f;
 		aim_enabled      = 0;
-
-		switch (remote_ctrl.rc.s[0])
-		{
-			case RC_SW_UP:
-				/* 上档 = 使能。中档/下档是控制扳机的, 对 yaw 轴不使能 */
-				aim_enabled = 1;
-
-				/* ★ 命令源仲裁: 手动优先。
-				   摇杆 ch[2] 推出死区 = 人在操作 -> 用摇杆(手动压过视觉);
-				   摇杆回中(死区内)   = 交还给视觉 flag */
-				if (remote_ctrl.rc.ch[2] >  AIM_STICK_DEADZONE ||
+		if (remote_ctrl.rc.ch[2] >  AIM_STICK_DEADZONE ||
 				    remote_ctrl.rc.ch[2] < -AIM_STICK_DEADZONE)
-				{
+					{{
 					/* ch[2] 实际行程约 ±852, 中位 0, 所以松手就是"刹到停" */
 					aim_target_speed = -AIM_SPEED_MAX * ((float)remote_ctrl.rc.ch[2] / 1023.0f);
 				}
-				else
-				{
+				
 					/* 摇杆在死区内 -> 吃视觉 flag。视觉只给三态, 不给角度。
 					   未知值(4/5)和超时都落 default -> 停(不保持上次值) */
 					switch (RM_Vision_GetFlag(HAL_GetTick()))
@@ -277,24 +266,9 @@ void AIM_task(void)
 						case RM_FLAG_RIGHT: aim_target_speed =  AIM_VISION_SPEED; break;
 						default:            aim_target_speed =  0.0f;             break;
 					}
-				}
-				break;
-
-			case RC_SW_MID:
-			case RC_SW_DOWN:
-				/* 这里什么都不用写, 也不该调 AIM_Cut_Power():
-				   在本函数开头调没用 —— ⑤ 会在同一个周期里把 SET_Current
-				   重新写一遍, 清掉的只是 PID 的内部状态, 而状态下一周期
-				   又会被 PID_Calc 从反馈里重新算出来。
-				   真正断电靠的是 ⑤ 里的 !aim_enabled, 真正清 PID 靠的是
-				   ② 的下降沿(只在沿上清一次, 每周期清等于 Ki 直接失效) */
-			default:
-				/* 目标已在上面归零, 这里什么都不写就是"停"。
-				   显式列出 default 是防御性的: 以后往 switch 里加
-				   "只在上档才执行"的逻辑时, 不至于又掉进"跳转表跳过整段"的坑 */
-				break;
-		}
-
+				
+				break;}
+	
 		/* ---- ② 使能下降沿清一次 PID 状态 ---- */
 		/* 清积分的理由: Iout 停在"维持上一个转速所需的量", 目标突然归零后
 		   它要花时间反向退, 表现为停得拖泥带水、甚至先顿一下。

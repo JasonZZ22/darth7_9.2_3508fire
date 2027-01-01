@@ -60,6 +60,9 @@ int float_to_uint(float x_float, float x_min, float x_max, int bits)
 {
 	float span = x_max - x_min;
 	float offset = x_min;
+	/* Saturate before packing: a truncated MIT field can reverse the command. */
+	if (x_float <= x_min) return 0;
+	if (x_float >= x_max) return (1 << bits) - 1;
 	return (int) ((x_float-offset)*((float)((1<<bits)-1))/span);
 }
 
@@ -80,6 +83,18 @@ float uint_to_float(int x_int, float x_min, float x_max, int bits)
 }
 
 /**
+ * @brief  请求一次电机状态，使用支持 0xCC 查询的固件，不发送运动指令。
+ * @return HAL_OK 仅表示已入发送队列，收到反馈后才更新电机状态。
+ */
+uint8_t DM_Motor_Refresh(hcan_t *hcan, uint16_t motor_id)
+{
+    uint8_t data[4] = {
+        (uint8_t)motor_id, (uint8_t)(motor_id >> 8), 0xCCu, 0x00u
+    };
+    return canx_send_data(hcan, 0x7FFu, data, sizeof(data));
+}
+
+/**
  * @brief  DM电机反馈数据处理
  * @param  motor: 电机信息结构体指针
  * @param  rx_data: 接收数据指针
@@ -93,6 +108,7 @@ void DM_Motor_Info_Update(DM_Motor_Info_Typedef *motor, uint8_t *rx_data,uint32_
 	{
 	  motor->Data.id = (rx_data[0])&0x0F;
 	  motor->Data.state = (rx_data[0])>>4;
+	  motor->Motor_state = (motor->Data.state == 1u) ? DM_Init : DM_DisInit;
 	  motor->Data.p_int=(rx_data[1]<<8)|rx_data[2];
 	  motor->Data.v_int=(rx_data[3]<<4)|(rx_data[4]>>4);
 	  motor->Data.t_int=((rx_data[4]&0xF)<<8)|rx_data[5];

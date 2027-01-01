@@ -66,5 +66,4 @@ ctrlboard-h7_imu/shoot_task.o: ..\User\APP\shoot_task.c \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdlib.h ..\Core\Inc\fdcan.h \
   ..\User\Devices\DJI_Motor\DJI_Motor.h \
   ..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h \
-  ..\User\Bsp\bsp_can.h ..\User\Algorithm\PID\pid.h \
-  ..\User\Devices\PC_Comm\PC_Comm.h
+  ..\User\Bsp\bsp_can.h ..\User\Algorithm\PID\pid.h
